@@ -10,9 +10,9 @@
 class Mrdiff < Formula
   desc "Do they differ, and where — images, PDFs, Word, fonts, archives, folders, URLs, sites, SSH, and text"
   homepage "https://mrktools.app/en/diff/"
-  url "https://github.com/MR-TABATA/MrDiff/releases/download/v0.9.0/mrdiff-0.9.0-macos.zip"
-  sha256 "2318176766cc30056fdd0f9679ff4910823432a07c62561216c987cd446f4f54"
-  version "0.9.0"
+  url "https://github.com/MR-TABATA/MrDiff/releases/download/v0.9.1/mrdiff-0.9.1-macos.zip"
+  sha256 "c26eb17be9584136d93a237c0b22a3485e278d431f458b4693bc5131c7baa8c2"
+  version "0.9.1"
   license "MIT"
 
   depends_on :macos => :ventura # Package.swift の platforms（.v13）と同じ
@@ -37,7 +37,7 @@ class Mrdiff < Formula
     (testpath/"b.txt").write "two\n"
     assert_match "changed", shell_output("#{bin}/mrdiff --exit-code a.txt b.txt", 1)
     assert_match "No differences", shell_output("#{bin}/mrdiff a.txt a.txt")
-    assert_match "mrdiff 0.9.0", shell_output("#{bin}/mrdiff --version")
+    assert_match "mrdiff 0.9.1", shell_output("#{bin}/mrdiff --version")
     assert_match "compdef mrdiff", (zsh_completion/"_mrdiff").read
   end
 end
